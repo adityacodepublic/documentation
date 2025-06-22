@@ -1,7 +1,6 @@
-@import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
-@import 'fumadocs-ui/css/preset.css';
-
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
 
 @theme {
   --color-background: hsl(0 0% 100%);
@@ -29,7 +28,14 @@
   --color-chart-4: hsl(43 74% 66%);
   --color-chart-5: hsl(27 87% 67%);
   --radius: 0.5rem;
+
+  /* Fumadocs colors (light mode) */
+  --color-fd-background: hsl(0 0% 100%);
+  --color-fd-card: hsl(240, 14%, 98%);
+  --color-fd-secondary: hsl(240, 20%, 95%);
+  --color-fd-primary: hsl(0, 0%, 15%);
 }
+
 .dark {
   --color-background: hsl(240 10% 3.9%);
   --color-foreground: hsl(0 0% 98%);
@@ -56,4 +62,3 @@
   --color-chart-4: hsl(280 65% 60%);
   --color-chart-5: hsl(340 75% 55%);
 }
-
