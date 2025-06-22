@@ -10,7 +10,8 @@ import InteractiveDemo from "../interactive-demo";
 
 export const HeroSection = () => {
   const [isMounted, setIsMounted] = useState(false);
-  const { theme } = useTheme();
+  const { setTheme } = useTheme();
+  setTheme("light");
 
   useEffect(() => {
     setIsMounted(true);

@@ -66,7 +66,7 @@ export const Navbar = () => {
             href="https://github.com/vantezzen/autoform.git"
             target="_blank"
           >
-            <Github className="size-5" />
+            <GithubIcon className="size-6" />
           </Link>
         </Button>
       </div>
