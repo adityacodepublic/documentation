@@ -15,6 +15,13 @@ const globalZod = z;
 
 const editorOptions = {
   minimap: { enabled: false },
+  scrollBeyondLastLine: false,
+  scrollbar: {
+    useShadows: false,
+    verticalScrollbarSize: 10,
+    horizontalScrollbarSize: 10,
+    alwaysConsumeMouseWheel: false,
+  },
 };
 
 function InteractiveDemo() {
