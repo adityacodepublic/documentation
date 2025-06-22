@@ -1,19 +1,36 @@
-import Link from 'next/link';
+// import { BenefitsSection } from "@/components/landing/sections/benefits";
+// import { CommunitySection } from "@/components/landing/sections/community";
+// import { ContactSection } from "@/components/landing/sections/contact";
+// import { FAQSection } from "@/components/landing/sections/faq";
+// import { FeaturesSection } from "@/components/landing/sections/features";
+// import { FooterSection } from "@/components/landing/sections/footer";
+// import { PricingSection } from "@/components/landing/sections/pricing";
+// import { ServicesSection } from "@/components/landing/sections/services";
+// import { SponsorsSection } from "@/components/landing/sections/sponsors";
+// import { TeamSection } from "@/components/landing/sections/team";
+// import { TestimonialSection } from "@/components/landing/sections/testimonial";
+import { Navbar } from "@/components/landing/navbar";
+import { HeroSection } from "@/components/landing/sections/hero";
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <main className="flex flex-1 flex-col justify-center text-center">
-      <h1 className="mb-4 text-2xl font-bold">Hello World</h1>
-      <p className="text-fd-muted-foreground">
-        You can open{' '}
-        <Link
-          href="/docs"
-          className="text-fd-foreground font-semibold underline"
-        >
-          /docs
-        </Link>{' '}
-        and see the documentation.
-      </p>
-    </main>
+    <div className="min-h-screen bg-background p-6 flex flex-col items-center">
+      <title>AutoForm - Instant forms for your schemas</title>
+
+      <Navbar />
+      <HeroSection />
+      {/* <SponsorsSection /> */}
+      {/* <BenefitsSection />
+      <FeaturesSection />
+      <ServicesSection />
+      <TestimonialSection />
+      <TeamSection />
+      <CommunitySection />
+      <PricingSection />
+      <ContactSection /> 
+      <FAQSection />
+      <FooterSection />
+      */}
+    </div>
   );
 }
