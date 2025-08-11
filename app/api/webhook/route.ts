@@ -11,16 +11,16 @@ const verifyWebhook = async (req: Request) => {
   const body = await req.text();
 
   if (!signature || !(await webhooks.verify(body, signature))) {
-    return { verified: false, body: null };
+    return { verified: false, body: "null" };
   }
 
   return { verified: true, body };
 };
 
 export async function POST(req: Request) {
-  const signature = req.headers.get("x-hub-signature-256");
   const { verified, body } = await verifyWebhook(req);
-  console.log(verified, body);
+
+  console.log(verified, JSON.parse(body));
 
   // try {
   //   event = stripe.webhooks.constructEvent(
