@@ -3,45 +3,6 @@ title: AutoForm
 description: Automatically render forms for your existing data schema.
 ---
 
-What is AutoForm? Let's say you have a zod or yup schema that you already use for your backend:
-
-```ts
-import { z } from "zod";
-
-const userSchema = z.object({
-  name: z.string(),
-  birthday: z.coerce.date(),
-  email: z.string().email(),
-});
-```
-
-With AutoForm, you can automatically render a form for this schema:
-
-```tsx
-import { AutoForm } from "@autoform/mui";
-import { ZodProvider } from "@autoform/zod";
-
-function MyForm() {
-  return (
-    <AutoForm
-      schema={schemaProvider}
-      onSubmit={(data) => {
-        console.log(data);
-      }}
-      withSubmit
-    />
-  );
-}
-```
-
-AutoForm itself is agnostic to the schema library, rendering library and UI library you use, but it comes with a set of official packages that make it easy to use with popular libraries like Zod, React, Material UI, etc.
-
-This code produces a form that looks like this (try it out!):
-
-import InteractiveDemo from "@/components/landing/interactive-demo";
-
-<InteractiveDemo />
-
 ## When to use AutoForm?
 
 AutoForm is mostly meant as a drop-in form builder for your internal and low-priority forms with existing schemas. For example, if you already have schemas for your API and want to create a simple admin panel to edit user profiles, simply pass the schema to AutoForm and you're done.
