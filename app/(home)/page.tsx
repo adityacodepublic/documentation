@@ -11,12 +11,17 @@
 // import { TestimonialSection } from "@/components/landing/sections/testimonial";
 import { Navbar } from "@/components/landing/navbar";
 import { HeroSection } from "@/components/landing/sections/hero";
+import { octokit } from "@/lib/octo";
+import { env } from "~env";
 
-export default function Home() {
+export default async function Home() {
+  const hi = await octokit.rest.orgs.listWebhooks({ org: env.GITHUB_ORG_NAME });
+
+  // console.log("rooks", hi);
+
   return (
     <div className="min-h-screen bg-background p-6 flex flex-col items-center">
       <title>AutoForm - Instant forms for your schemas</title>
-
       <Navbar />
       <HeroSection />
       {/* <SponsorsSection /> */}

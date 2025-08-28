@@ -1,9 +1,11 @@
 import { createMDX } from "fumadocs-mdx/next";
-import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
 
-const jiti = createJiti(fileURLToPath(import.meta.url));
-jiti("./env");
+const jiti = createJiti(import.meta.url);
+await jiti.import("./env");
+
+const { setWebhook } = await jiti.import("./lib/set-webhook");
+setWebhook();
 
 const withMDX = createMDX();
 

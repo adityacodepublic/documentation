@@ -16,6 +16,7 @@
     "jsx": "preserve",
     "incremental": true,
     "paths": {
+      "~env": ["./env.ts"],
       "@/.source": ["./.source/index.ts"],
       "@/*": ["./*"]
     },

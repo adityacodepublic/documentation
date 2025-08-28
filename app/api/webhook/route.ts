@@ -1,9 +1,10 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { Webhooks } from "@octokit/webhooks";
+import { env } from "~env";
 
 const webhooks = new Webhooks({
-  secret: process.env.WEBHOOK_SECRET!,
+  secret: env.WEBHOOK_SECRET,
 });
 
 const verifyWebhook = async (req: Request) => {
@@ -22,15 +23,8 @@ export async function POST(req: Request) {
 
   console.log(verified, JSON.parse(body));
 
-  // try {
-  //   event = stripe.webhooks.constructEvent(
-  //     body,
-  //     signature,
-  //     process.env.STRIPE_WEBHOOK_SECRET!
-  //   );
-  // } catch (error: any) {
-  //   return new NextResponse(`Webhook Error: ${error.message}`, { status: 400 });
-  // }
+  // on event, sign, add on event handlers, and verify and recieve with tryCatch
+  // https://github.com/octokit/webhooks.js?tab=readme-ov-file#webhookson
 
   return new NextResponse(null, { status: 200 });
 }
