@@ -2,13 +2,15 @@ import { env } from "../env";
 import { octokit } from "./octo";
 import { tryCatch } from "./try-catch";
 
+export const SUBSCRIBED_EVENTS = ["push", "repository"];
+export const VERCEL_PAYLOAD_URL = `https://${process.env.VERCEL_URL}/api/webhook`;
+
 async function start(isDev: boolean) {
   // check webhook setup or not
   const payloadUrl = isDev
     ? env.DEV_WEBHOOK_PAYLOAD_URL
     : env.PROD_WEBHOOK_PAYLOAD_URL ??
-      (process.env.VERCEL_URL &&
-        `https://${process.env.VERCEL_URL}/api/webhook`);
+      (process.env.VERCEL_URL && VERCEL_PAYLOAD_URL);
 
   if (!payloadUrl) {
     console.warn(
@@ -19,12 +21,16 @@ async function start(isDev: boolean) {
     return;
   }
 
+  // delete old webhook with VERCEL url if PROD url available.
+  if (!isDev) await deleteVercelWebhook();
+  // If PROD url removed cannot remove its webhook, as removed PROD url is not available during new build.
+
   const { data, error } = await tryCatch(
     octokit.rest.orgs.createWebhook({
       org: env.GITHUB_ORG_NAME,
       name: "web",
       active: true,
-      events: ["push", "repository"],
+      events: SUBSCRIBED_EVENTS,
       config: {
         url: payloadUrl,
         secret: env.WEBHOOK_SECRET,
@@ -45,6 +51,39 @@ async function start(isDev: boolean) {
 
     console.error("[ ❌ ] Failed to create webhook", error.message);
     return;
+  }
+
+  if (!error) {
+    console.log("[ ✓ ] New webhook created:", payloadUrl);
+  }
+}
+
+async function deleteVercelWebhook() {
+  // in case you change the PROD_WEBHOOK_PAYLOAD_URL
+  // we need to delete the old webhook with VERCEL_PAYLOAD_URL
+  if (
+    env.PROD_WEBHOOK_PAYLOAD_URL &&
+    env.PROD_WEBHOOK_PAYLOAD_URL !== VERCEL_PAYLOAD_URL
+  ) {
+    const webhooks = await octokit.rest.orgs.listWebhooks({
+      org: env.GITHUB_ORG_NAME,
+    });
+
+    const vercelHooks = webhooks.data.filter(
+      (item) =>
+        item.events.length === SUBSCRIBED_EVENTS.length &&
+        item.events.every((val, idx) => val === SUBSCRIBED_EVENTS[idx]) &&
+        item.config.url === VERCEL_PAYLOAD_URL
+    );
+
+    await Promise.all(
+      vercelHooks.map((hook) =>
+        octokit.rest.orgs.deleteWebhook({
+          org: env.GITHUB_ORG_NAME,
+          hook_id: hook.id,
+        })
+      )
+    );
   }
 }
 
