@@ -1,0 +1,171 @@
+{
+  "$id": "root",
+  "name": "Index",
+  "children": [
+    {
+      "$id": "index.mdx",
+      "type": "page",
+      "name": "Index",
+      "url": "/docs",
+      "$ref": {
+        "file": "index.mdx"
+      }
+    },
+    {
+      "type": "folder",
+      "name": "React",
+      "icon": {
+        "type": {},
+        "key": null,
+        "props": {},
+        "_owner": null,
+        "_store": {}
+      },
+      "children": [
+        {
+          "$id": "react#0",
+          "type": "separator",
+          "name": "Guide"
+        },
+        {
+          "$id": "react/getting-started.mdx",
+          "type": "page",
+          "name": "Getting started",
+          "url": "/docs/react/getting-started",
+          "$ref": {
+            "file": "react/getting-started.mdx"
+          }
+        },
+        {
+          "$id": "react/customization.md",
+          "type": "page",
+          "name": "Customization",
+          "url": "/docs/react/customization",
+          "$ref": {
+            "file": "react/customization.md"
+          }
+        },
+        {
+          "$id": "react/api.mdx",
+          "type": "page",
+          "name": "Api",
+          "url": "/docs/react/api",
+          "$ref": {
+            "file": "react/api.mdx"
+          }
+        },
+        {
+          "$id": "react#4",
+          "type": "separator",
+          "name": "Migration"
+        },
+        {
+          "$id": "react/migration.mdx",
+          "type": "page",
+          "name": "Migration",
+          "url": "/docs/react/migration",
+          "$ref": {
+            "file": "react/migration.mdx"
+          }
+        },
+        {
+          "$id": "react#6",
+          "type": "separator",
+          "name": "Custom"
+        },
+        {
+          "$id": "react/custom-integration.mdx",
+          "type": "page",
+          "name": "Custom integration",
+          "url": "/docs/react/custom-integration",
+          "$ref": {
+            "file": "react/custom-integration.mdx"
+          }
+        }
+      ],
+      "$id": "react",
+      "$ref": {
+        "metaFile": "react/meta.json"
+      }
+    },
+    {
+      "type": "folder",
+      "name": "Schema Providers",
+      "icon": {
+        "type": {},
+        "key": null,
+        "props": {},
+        "_owner": null,
+        "_store": {}
+      },
+      "children": [
+        {
+          "$id": "schema-providers/zod.md",
+          "type": "page",
+          "name": "Zod",
+          "url": "/docs/schema-providers/zod",
+          "$ref": {
+            "file": "schema-providers/zod.md"
+          }
+        },
+        {
+          "$id": "schema-providers/yup.md",
+          "type": "page",
+          "name": "Yup",
+          "url": "/docs/schema-providers/yup",
+          "$ref": {
+            "file": "schema-providers/yup.md"
+          }
+        },
+        {
+          "$id": "schema-providers/joi.md",
+          "type": "page",
+          "name": "Joi",
+          "url": "/docs/schema-providers/joi",
+          "$ref": {
+            "file": "schema-providers/joi.md"
+          }
+        }
+      ],
+      "$id": "schema-providers",
+      "$ref": {
+        "metaFile": "schema-providers/meta.json"
+      }
+    },
+    {
+      "type": "folder",
+      "name": "Technical",
+      "icon": {
+        "type": {},
+        "key": null,
+        "props": {},
+        "_owner": null,
+        "_store": {}
+      },
+      "children": [
+        {
+          "$id": "technical/todo.mdx",
+          "type": "page",
+          "name": "Todo",
+          "url": "/docs/technical/todo",
+          "$ref": {
+            "file": "technical/todo.mdx"
+          }
+        },
+        {
+          "$id": "technical/structure.mdx",
+          "type": "page",
+          "name": "Structure",
+          "url": "/docs/technical/structure",
+          "$ref": {
+            "file": "technical/structure.mdx"
+          }
+        }
+      ],
+      "$id": "technical",
+      "$ref": {
+        "metaFile": "technical/meta.json"
+      }
+    }
+  ]
+}
